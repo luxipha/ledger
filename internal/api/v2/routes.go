@@ -112,6 +112,25 @@ func NewRouter(
 				router.Get("/aggregate/balances", readBalancesAggregated)
 
 				router.Get("/volumes", readVolumes(routerOptions.paginationConfig))
+
+				// ILE Platform Integration Routes
+				router.Route("/ile", func(router chi.Router) {
+					// User balance operations
+					router.Route("/users/{userID}", func(router chi.Router) {
+						router.Get("/balance/{currency}", getUserBalance)
+						router.Get("/balances", getUserBalances)
+						router.Post("/credit", creditUser)
+						router.Post("/debit", debitUser)
+						router.Get("/history", getUserTransactionHistory)
+						router.Get("/history/{type}", getUserTransactionsByType)
+					})
+
+					// Internal transfers
+					router.Route("/transfers", func(router chi.Router) {
+						router.Post("/internal", internalTransfer)
+						router.Post("/bulk", bulkTransfer)
+					})
+				})
 			})
 		})
 	})

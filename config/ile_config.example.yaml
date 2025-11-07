@@ -1,0 +1,79 @@
+# ILE Platform Formance Ledger Integration Configuration
+
+platform:
+  name: "ILE Platform"
+  environment: "development"  # development, staging, production
+  enabled: true
+
+accounts:
+  user_prefix: "users:"
+  external_sources:
+    - "external:circle"
+    - "external:flutterwave"
+    - "external:paystack"
+  platform:
+    fees: "platform:fees"
+    reserves: "platform:reserves"
+
+currencies:
+  - symbol: "USDC"
+    precision: 6
+    min_amount: "1000000"  # $1 in micro-units
+    max_amount: "0"        # 0 = no limit
+    enabled: true
+
+  - symbol: "ETH"
+    precision: 18
+    min_amount: "1000000000000000"  # 0.001 ETH
+    max_amount: "0"
+    enabled: true
+
+  - symbol: "NGN"
+    precision: 2
+    min_amount: "100"       # ₦1
+    max_amount: "100000000" # ₦1,000,000 (for withdrawals)
+    enabled: true
+
+  - symbol: "USD"
+    precision: 2
+    min_amount: "100"  # $1
+    max_amount: "0"
+    enabled: true
+
+  - symbol: "GBP"
+    precision: 2
+    min_amount: "100"  # £1
+    max_amount: "0"
+    enabled: true
+
+  - symbol: "EUR"
+    precision: 2
+    min_amount: "100"  # €1
+    max_amount: "0"
+    enabled: true
+
+business_rules:
+  daily_limit_usd: 10000
+  withdrawal_min_ngn: 1000
+  withdrawal_max_ngn: 1000000
+  fee_percentage: 0.005  # 0.5%
+  fee_fixed_ngn: 50
+  enable_fee_capture: true
+
+auth:
+  jwt_secret: "${ILE_JWT_SECRET}"
+  jwt_issuer: "ile-platform"
+  jwt_expiry: 24h
+  allowed_roles:
+    - "user"
+    - "merchant"
+    - "developer"
+    - "admin"
+
+webhook:
+  url: "${ILE_WEBHOOK_URL}"
+  secret: "${ILE_WEBHOOK_SECRET}"
+  enabled: false
+  timeout: 30s
+  retry_attempts: 3
+  retry_delay: 2s
